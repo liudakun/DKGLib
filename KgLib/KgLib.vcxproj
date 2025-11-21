@@ -1,0 +1,343 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{61835B4F-EE68-42E0-93D2-6528670640BD}</ProjectGuid>
+    <Keyword>QtVS_v304</Keyword>
+    <WindowsTargetPlatformVersion Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">10.0.17763.0</WindowsTargetPlatformVersion>
+    <WindowsTargetPlatformVersion Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">10.0.17763.0</WindowsTargetPlatformVersion>
+    <QtMsBuild Condition="'$(QtMsBuild)'=='' OR !Exists('$(QtMsBuild)\qt.targets')">$(MSBuildProjectDirectory)\QtMsBuild</QtMsBuild>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v141</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v141</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Condition="Exists('$(QtMsBuild)\qt_defaults.props')">
+    <Import Project="$(QtMsBuild)\qt_defaults.props" />
+  </ImportGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="QtSettings">
+    <QtInstall>msvc2017</QtInstall>
+    <QtModules>core;gui;widgets</QtModules>
+    <QtBuildConfig>release</QtBuildConfig>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="QtSettings">
+    <QtInstall>msvc2017</QtInstall>
+    <QtModules>core;gui;widgets</QtModules>
+    <QtBuildConfig>debug</QtBuildConfig>
+  </PropertyGroup>
+  <Target Name="QtMsBuildNotFound" BeforeTargets="CustomBuild;ClCompile" Condition="!Exists('$(QtMsBuild)\qt.targets') or !Exists('$(QtMsBuild)\qt.props')">
+    <Message Importance="High" Text="QtMsBuild: could not locate qt.targets, qt.props; project may not build correctly." />
+  </Target>
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="Shared" />
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(QtMsBuild)\Qt.props" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(QtMsBuild)\Qt.props" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(Qt_INCLUDEPATH);3rdParty\glm;View2D;Algorithm;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="Configuration">
+    <ClCompile>
+      <TreatWChar_tAsBuiltInType>true</TreatWChar_tAsBuiltInType>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <Optimization>Disabled</Optimization>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="Configuration">
+    <ClCompile>
+      <TreatWChar_tAsBuiltInType>true</TreatWChar_tAsBuiltInType>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <Optimization>Disabled</Optimization>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <QtRcc Include="KgLib.qrc" />
+    <QtUic Include="KgLib.ui" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="3rdParty\glm\glm\core\func_common.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\core\func_exponential.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\core\func_geometric.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\core\func_integer.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\core\func_matrix.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\core\func_noise.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\core\func_packing.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\core\func_trigonometric.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\core\func_vector_relational.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\core\hint.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\core\intrinsic_common.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\core\intrinsic_exponential.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\core\intrinsic_geometric.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\core\intrinsic_matrix.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\core\intrinsic_trigonometric.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\core\intrinsic_vector_relational.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\core\setup.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\core\type.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\core\type_float.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\core\type_gentype.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\core\type_half.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\core\type_int.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\core\type_mat.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\core\type_mat2x2.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\core\type_mat2x3.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\core\type_mat2x4.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\core\type_mat3x2.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\core\type_mat3x3.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\core\type_mat3x4.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\core\type_mat4x2.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\core\type_mat4x3.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\core\type_mat4x4.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\core\type_size.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\core\type_vec.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\core\type_vec1.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\core\type_vec2.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\core\type_vec3.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\core\type_vec4.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\core\_detail.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\core\_fixes.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\core\_swizzle.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\core\_swizzle_func.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\core\_vectorize.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\ext.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\glm.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtc\half_float.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtc\matrix_access.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtc\matrix_integer.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtc\matrix_inverse.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtc\matrix_transform.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtc\noise.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtc\quaternion.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtc\random.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtc\swizzle.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtc\type_precision.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtc\type_ptr.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\associated_min_max.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\bit.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\closest_point.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\color_cast.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\color_space.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\color_space_YCoCg.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\compatibility.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\component_wise.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\constants.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\epsilon.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\euler_angles.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\extend.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\extented_min_max.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\fast_exponential.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\fast_square_root.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\fast_trigonometry.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\gradient_paint.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\handed_coordinate_space.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\inertia.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\integer.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\intersect.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\int_10_10_10_2.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\log_base.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\matrix_cross_product.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\matrix_interpolation.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\matrix_major_storage.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\matrix_operation.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\matrix_query.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\mixed_product.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\multiple.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\noise.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\norm.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\normal.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\normalize_dot.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\number_precision.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\ocl_type.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\optimum_pow.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\orthonormalize.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\perpendicular.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\polar_coordinates.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\projection.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\quaternion.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\random.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\raw_data.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\reciprocal.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\rotate_vector.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\simd_mat4.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\simd_vec4.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\spline.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\std_based_type.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\string_cast.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\transform.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\transform2.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\ulp.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\unsigned_int.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\vec1.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\vector_access.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\vector_angle.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\vector_query.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\verbose_operator.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\gtx\wrap.hpp" />
+    <ClInclude Include="3rdParty\glm\glm\virtrev\xstream.hpp" />
+    <ClInclude Include="Algorithm\Arithmetric2D.h" />
+    <ClInclude Include="Algorithm\TreeStructure.h" />
+    <ClInclude Include="Base\GloablVariable.h" />
+    <ClInclude Include="Base\Line_2D.h" />
+    <ClInclude Include="Base\BinTree.h" />
+    <QtMoc Include="KgLib.h" />
+    <QtMoc Include="View2D\View2D.h" />
+    <QtMoc Include="View2D\Scene2D.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="3rdParty\glm\glm\core\func_common.inl" />
+    <None Include="3rdParty\glm\glm\core\func_exponential.inl" />
+    <None Include="3rdParty\glm\glm\core\func_geometric.inl" />
+    <None Include="3rdParty\glm\glm\core\func_integer.inl" />
+    <None Include="3rdParty\glm\glm\core\func_matrix.inl" />
+    <None Include="3rdParty\glm\glm\core\func_noise.inl" />
+    <None Include="3rdParty\glm\glm\core\func_packing.inl" />
+    <None Include="3rdParty\glm\glm\core\func_trigonometric.inl" />
+    <None Include="3rdParty\glm\glm\core\func_vector_relational.inl" />
+    <None Include="3rdParty\glm\glm\core\intrinsic_common.inl" />
+    <None Include="3rdParty\glm\glm\core\intrinsic_exponential.inl" />
+    <None Include="3rdParty\glm\glm\core\intrinsic_geometric.inl" />
+    <None Include="3rdParty\glm\glm\core\intrinsic_matrix.inl" />
+    <None Include="3rdParty\glm\glm\core\intrinsic_trigonometric.inl" />
+    <None Include="3rdParty\glm\glm\core\intrinsic_vector_relational.inl" />
+    <None Include="3rdParty\glm\glm\core\type_gentype.inl" />
+    <None Include="3rdParty\glm\glm\core\type_half.inl" />
+    <None Include="3rdParty\glm\glm\core\type_mat.inl" />
+    <None Include="3rdParty\glm\glm\core\type_mat2x2.inl" />
+    <None Include="3rdParty\glm\glm\core\type_mat2x3.inl" />
+    <None Include="3rdParty\glm\glm\core\type_mat2x4.inl" />
+    <None Include="3rdParty\glm\glm\core\type_mat3x2.inl" />
+    <None Include="3rdParty\glm\glm\core\type_mat3x3.inl" />
+    <None Include="3rdParty\glm\glm\core\type_mat3x4.inl" />
+    <None Include="3rdParty\glm\glm\core\type_mat4x2.inl" />
+    <None Include="3rdParty\glm\glm\core\type_mat4x3.inl" />
+    <None Include="3rdParty\glm\glm\core\type_mat4x4.inl" />
+    <None Include="3rdParty\glm\glm\core\type_vec.inl" />
+    <None Include="3rdParty\glm\glm\core\type_vec1.inl" />
+    <None Include="3rdParty\glm\glm\core\type_vec2.inl" />
+    <None Include="3rdParty\glm\glm\core\type_vec3.inl" />
+    <None Include="3rdParty\glm\glm\core\type_vec4.inl" />
+    <None Include="3rdParty\glm\glm\gtc\half_float.inl" />
+    <None Include="3rdParty\glm\glm\gtc\matrix_access.inl" />
+    <None Include="3rdParty\glm\glm\gtc\matrix_inverse.inl" />
+    <None Include="3rdParty\glm\glm\gtc\matrix_transform.inl" />
+    <None Include="3rdParty\glm\glm\gtc\noise.inl" />
+    <None Include="3rdParty\glm\glm\gtc\quaternion.inl" />
+    <None Include="3rdParty\glm\glm\gtc\random.inl" />
+    <None Include="3rdParty\glm\glm\gtc\swizzle.inl" />
+    <None Include="3rdParty\glm\glm\gtc\type_precision.inl" />
+    <None Include="3rdParty\glm\glm\gtc\type_ptr.inl" />
+    <None Include="3rdParty\glm\glm\gtx\associated_min_max.inl" />
+    <None Include="3rdParty\glm\glm\gtx\bit.inl" />
+    <None Include="3rdParty\glm\glm\gtx\closest_point.inl" />
+    <None Include="3rdParty\glm\glm\gtx\color_cast.inl" />
+    <None Include="3rdParty\glm\glm\gtx\color_space.inl" />
+    <None Include="3rdParty\glm\glm\gtx\color_space_YCoCg.inl" />
+    <None Include="3rdParty\glm\glm\gtx\compatibility.inl" />
+    <None Include="3rdParty\glm\glm\gtx\component_wise.inl" />
+    <None Include="3rdParty\glm\glm\gtx\constants.inl" />
+    <None Include="3rdParty\glm\glm\gtx\epsilon.inl" />
+    <None Include="3rdParty\glm\glm\gtx\euler_angles.inl" />
+    <None Include="3rdParty\glm\glm\gtx\extend.inl" />
+    <None Include="3rdParty\glm\glm\gtx\extented_min_max.inl" />
+    <None Include="3rdParty\glm\glm\gtx\fast_exponential.inl" />
+    <None Include="3rdParty\glm\glm\gtx\fast_square_root.inl" />
+    <None Include="3rdParty\glm\glm\gtx\fast_trigonometry.inl" />
+    <None Include="3rdParty\glm\glm\gtx\gradient_paint.inl" />
+    <None Include="3rdParty\glm\glm\gtx\handed_coordinate_space.inl" />
+    <None Include="3rdParty\glm\glm\gtx\inertia.inl" />
+    <None Include="3rdParty\glm\glm\gtx\integer.inl" />
+    <None Include="3rdParty\glm\glm\gtx\intersect.inl" />
+    <None Include="3rdParty\glm\glm\gtx\int_10_10_10_2.inl" />
+    <None Include="3rdParty\glm\glm\gtx\log_base.inl" />
+    <None Include="3rdParty\glm\glm\gtx\matrix_cross_product.inl" />
+    <None Include="3rdParty\glm\glm\gtx\matrix_interpolation.inl" />
+    <None Include="3rdParty\glm\glm\gtx\matrix_major_storage.inl" />
+    <None Include="3rdParty\glm\glm\gtx\matrix_operation.inl" />
+    <None Include="3rdParty\glm\glm\gtx\matrix_query.inl" />
+    <None Include="3rdParty\glm\glm\gtx\mixed_product.inl" />
+    <None Include="3rdParty\glm\glm\gtx\multiple.inl" />
+    <None Include="3rdParty\glm\glm\gtx\noise.inl" />
+    <None Include="3rdParty\glm\glm\gtx\norm.inl" />
+    <None Include="3rdParty\glm\glm\gtx\normal.inl" />
+    <None Include="3rdParty\glm\glm\gtx\normalize_dot.inl" />
+    <None Include="3rdParty\glm\glm\gtx\number_precision.inl" />
+    <None Include="3rdParty\glm\glm\gtx\ocl_type.inl" />
+    <None Include="3rdParty\glm\glm\gtx\optimum_pow.inl" />
+    <None Include="3rdParty\glm\glm\gtx\orthonormalize.inl" />
+    <None Include="3rdParty\glm\glm\gtx\perpendicular.inl" />
+    <None Include="3rdParty\glm\glm\gtx\polar_coordinates.inl" />
+    <None Include="3rdParty\glm\glm\gtx\projection.inl" />
+    <None Include="3rdParty\glm\glm\gtx\quaternion.inl" />
+    <None Include="3rdParty\glm\glm\gtx\random.inl" />
+    <None Include="3rdParty\glm\glm\gtx\raw_data.inl" />
+    <None Include="3rdParty\glm\glm\gtx\reciprocal.inl" />
+    <None Include="3rdParty\glm\glm\gtx\rotate_vector.inl" />
+    <None Include="3rdParty\glm\glm\gtx\simd_mat4.inl" />
+    <None Include="3rdParty\glm\glm\gtx\simd_vec4.inl" />
+    <None Include="3rdParty\glm\glm\gtx\spline.inl" />
+    <None Include="3rdParty\glm\glm\gtx\std_based_type.inl" />
+    <None Include="3rdParty\glm\glm\gtx\string_cast.inl" />
+    <None Include="3rdParty\glm\glm\gtx\transform.inl" />
+    <None Include="3rdParty\glm\glm\gtx\transform2.inl" />
+    <None Include="3rdParty\glm\glm\gtx\ulp.inl" />
+    <None Include="3rdParty\glm\glm\gtx\unsigned_int.inl" />
+    <None Include="3rdParty\glm\glm\gtx\vec1.inl" />
+    <None Include="3rdParty\glm\glm\gtx\vector_access.inl" />
+    <None Include="3rdParty\glm\glm\gtx\vector_angle.inl" />
+    <None Include="3rdParty\glm\glm\gtx\vector_query.inl" />
+    <None Include="3rdParty\glm\glm\gtx\verbose_operator.inl" />
+    <None Include="3rdParty\glm\glm\gtx\wrap.inl" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Algorithm\Arithmetric2D.cpp" />
+    <ClCompile Include="Algorithm\TreeStructure.cpp" />
+    <ClCompile Include="Base\BinTree.cpp" />
+    <ClCompile Include="KgLib.cpp" />
+    <ClCompile Include="Base\Line_2D.cpp" />
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="View2D\Scene2D.cpp" />
+    <ClCompile Include="View2D\View2D.cpp" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Condition="Exists('$(QtMsBuild)\qt.targets')">
+    <Import Project="$(QtMsBuild)\qt.targets" />
+  </ImportGroup>
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>
