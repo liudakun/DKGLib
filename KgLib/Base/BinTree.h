@@ -63,17 +63,29 @@ public:
 		}
 	}
 	template <typename Visit>
-	void transBackIterator(BindNodePosi<T> x, Visit& visit)
+	void transBackIterator(BinNodePosi<T> x, Visit& visit)
 	{
 		if (!x) return;
 		BinNodePosi<T> current = x;
-		std::stack<BinNodePosi<T>> S;
-		while (current || !S.empty())
+		std::stack<BinNodePosi<T>> S1;
+		std::stack<BinNodePosi<T>> S2;
+		S1.push(current);
+		while (!S1.empty())
 		{
-			if (current)
-			{
+			current = S1.top();
+			S1.pop();
+			S2.push(current);
+			
+			if (current->lChild)
+				S1.push(current->lChild);
+			if (current->rChild)
+				S1.push(current->rChild);
+		}
 
-			}
+		while (!S2.empty())
+		{
+			visit(S2.top());
+			S2.pop();
 		}
 	}
 

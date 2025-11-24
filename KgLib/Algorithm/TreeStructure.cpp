@@ -22,5 +22,8 @@ void TreeTest::Test_BindTreeHeight()
 
 	qDebug() << "trans by iterator!";
 	root.transMid2(root.root(), TreeTest::VistBinNode_Way1<int>);
+
+	qDebug() << "trans by postOrderTraversal iterator - ";
+	root.transBackIterator(root.root(), TreeTest::VistBinNode_Way1<int>);
 }
 
